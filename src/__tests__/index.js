@@ -85,18 +85,33 @@ describe('linearExpansion()', () => {
 })
 
 describe('processString()', () => {
-  it('should return array of n elements', () => {
-    expect(Array.isArray(processString('foo', '|'))).toBeTruthy()
+  it('measures palindromes centered on characters and between them', () => {
+    expect(processString('aba', '|')).toEqual([0, 1, 0, 3, 0, 1, 0])
+    expect(processString('abba', '|')).toEqual([0, 1, 0, 1, 4, 1, 0, 1, 0])
   })
 
-  it('should return empty array if string is empty', () => {
-    expect(processString('', '|')).toMatchObject([0])
+  it('returns a single zero for an empty string', () => {
+    expect(processString('', '|')).toEqual([0])
   })
 })
 
 describe('longestPalindrome()', () => {
-  it('should return string', () => {
-    expect(typeof longestPalindrome('foo')).toBe('string')
+  it('handles empty, single-character and repeated-character inputs', () => {
+    expect(longestPalindrome('')).toBe('')
+    expect(longestPalindrome('x')).toBe('x')
+    expect(longestPalindrome('aaaaa')).toBe('aaaaa')
+  })
+
+  it('matches without regard to case but preserves the original substring', () => {
+    expect(longestPalindrome('xAbBay')).toBe('AbBa')
+  })
+
+  it('returns the first longest palindrome when there is a tie', () => {
+    expect(longestPalindrome('babad')).toBe('bab')
+  })
+
+  it('allows the default delimiter in the input when given a custom one', () => {
+    expect(longestPalindrome('xA|ay', '#')).toBe('A|a')
   })
 
   it('should return correct answer', () => {
